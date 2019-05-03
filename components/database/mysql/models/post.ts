@@ -16,8 +16,17 @@ module.exports = async function (sequelize, models) {
     
     const Post = sequelize.define('post', {
         // http://docs.sequelizejs.com/manual/tutorial/models-definition.html#data-types
-        contentHash: {
+        ipfsHash: {
             type: Sequelize.STRING(200)
+        },
+        status: {
+            type: Sequelize.STRING(200)
+        },
+        publishedAt: {
+            type: Sequelize.DATE
+        },
+        publishOn: {
+            type: Sequelize.DATE
         }
     } as any, {
         indexes: [
