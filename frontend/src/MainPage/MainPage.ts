@@ -16,15 +16,14 @@ const config = require('../../config');
 const axios = require('axios');
 
 export default {
-    name: 'main-page',
     template: require('./MainPage.html'),
     methods: {
         uploadFile(file) {
             this.uploading = true;
             this.$serverApi.saveFile(file, {
                 groupId: 1
-            }).then(response => {
-                this.ipfsHash = response.data;
+            }).then(data => {
+                this.storageId = data;
                 this.uploading = false;
             })
         }
@@ -33,7 +32,7 @@ export default {
         return {
             localeKey: 'main_page',
             uploading: false,
-            ipfsHash: null
+            storageId: null
         };
     },
     computed: {
