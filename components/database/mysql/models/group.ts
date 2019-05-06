@@ -25,11 +25,11 @@ module.exports = async function (sequelize, models) {
         description: {
             type: Sequelize.STRING
         },
-        avatarImage: {
-            type: Sequelize.STRING(200)
+        avatarImageId: {
+            type: Sequelize.INTEGER
         },
-        coverImage: {
-            type: Sequelize.STRING(200)
+        coverImageId: {
+            type: Sequelize.INTEGER
         },
         isPublic: {
             type: Sequelize.BOOLEAN
@@ -60,13 +60,13 @@ module.exports = async function (sequelize, models) {
     
     const GroupAdministrators = sequelize.define('groupAdministrators', { } as any, { } as any);
     
-    Group.belongsToMany(models.User, { as: 'Administrators', through: GroupAdministrators });
-    models.User.belongsToMany(Group, { as: 'AdministratorInGroups', through: GroupAdministrators });
+    Group.belongsToMany(models.User, { as: 'administrators', through: GroupAdministrators });
+    models.User.belongsToMany(Group, { as: 'administratorInGroups', through: GroupAdministrators });
     
     const GroupMembers = sequelize.define('groupMembers', { } as any, { } as any);
 
-    Group.belongsToMany(models.User, { as: 'Members', through: GroupMembers });
-    models.User.belongsToMany(Group, { as: 'MemberInGroups', through: GroupMembers });
+    Group.belongsToMany(models.User, { as: 'members', through: GroupMembers });
+    models.User.belongsToMany(Group, { as: 'memberInGroups', through: GroupMembers });
 
     await Group.sync({});
 
