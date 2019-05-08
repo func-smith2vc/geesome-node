@@ -11,12 +11,9 @@
  * [Basic Agreement](http://cyb.ai/QmaCiXUmSrP16Gz8Jdzq6AJESY1EAANmmwha15uR3c1bsS:ipfs)).
  */
 
-// const config = require('../../../config');
-// const _ = require('lodash');
-
 export default {
     template: require('./UploadContent.html'),
-    // props: ['value'],
+    props: ['contentId'],
     async created() {
 
     },
@@ -26,7 +23,9 @@ export default {
     },
 
     methods: {
-        
+        setMode(modeName) {
+            this.mode = modeName;
+        }
     },
 
     watch: {
@@ -40,7 +39,8 @@ export default {
     },
     data() {
         return {
-            content: ''
+            mode: '',
+            localValue: ''
         }
     },
 }
