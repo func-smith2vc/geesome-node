@@ -13,8 +13,8 @@
 
 import {IStorage} from "../interface";
 import {IGeesomeApp} from "../../app/interface";
+import {JsIpfsService} from "../JsIpfsService";
 
-const _ = require('lodash');
 const IPFS = require('ipfs');
 
 module.exports = async (app: IGeesomeApp) => {
@@ -34,56 +34,3 @@ module.exports = async (app: IGeesomeApp) => {
     
     return new JsIpfsService(node);
 };
-
-class JsIpfsService implements IStorage {
-    node;
-    
-    constructor(node) {
-        this.node = node;
-    }
-    
-    private async wrapIpfsItem(ipfsItem) {
-        return {
-            id: ipfsItem.hash,
-            path: ipfsItem.path,
-            size: ipfsItem.size,
-            storageAccountId: await this.getCurrentAccountId()
-        }
-    }
-    
-    async saveFileByUrl(url) {
-        const result = await this.node.addFromURL(url);
-        await this.node.pin.add(result[0].hash);
-        return this.wrapIpfsItem(result[0]);
-    }
-
-    async saveFileByPath(path) {
-        return this.saveFile({ path });
-    }
-
-    async saveFileByContent(content) {
-        if(_.isString(content)) {
-            content = Buffer.from(content, 'utf8');
-        }
-        return this.saveFile({ content });
-    }
-
-    async saveFile(options) {
-        const result = await this.node.add([options]);
-        await this.node.pin.add(result[0].hash);
-        return this.wrapIpfsItem(result[0]);
-    }
-    
-    async getPeerId(name) {
-        const keys = await this.node.key.list();
-        return (_.find(keys, { name }) || {}).id;
-    }
-    
-    async getCurrentAccountId() {
-        return this.getPeerId('self');
-    }
-
-    getFileStream(filePath){
-        return this.node.getReadableStream(filePath);
-    }
-}

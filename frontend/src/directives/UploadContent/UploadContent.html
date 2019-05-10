@@ -24,6 +24,19 @@
     </div>
     
     <div v-if="mode === 'enter_text'" class="text-editor">
-        <vue-editor v-model="localValue"></vue-editor>
+        <div>
+            <vue-editor v-model="localValue" :disabled="saving" :class="{'disabled': saving}"></vue-editor>
+        </div>
+
+        <md-button class="md-accent" @click="setMode(null)" :disabled="saving">
+            <md-icon class="fas fa-times"></md-icon> Cancel
+        </md-button>
+
+        
+        <md-button class="md-raised md-accent" @click="saveText()" :disabled="saving">
+            <md-icon class="fas fa-save"></md-icon> Save text
+        </md-button>
     </div>
+
+    <md-progress-bar class="md-accent" md-mode="indeterminate" v-if="saving"></md-progress-bar>
 </div>
