@@ -34,6 +34,9 @@ module.exports = async function (sequelize, models) {
         localId: {
             type: Sequelize.INTEGER
         },
+        size: {
+            type: Sequelize.INTEGER
+        },
         storageId: {
             type: Sequelize.STRING(200)
         },
