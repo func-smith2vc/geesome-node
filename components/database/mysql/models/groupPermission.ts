@@ -38,7 +38,7 @@ module.exports = async function (sequelize, models) {
     models.Group.hasMany(GroupPermission, { as: 'permissions', foreignKey: 'groupId' });
 
     GroupPermission.belongsTo(models.User, { as: 'user', foreignKey: 'userId' });
-    models.User.hasMany(GroupPermission, { as: 'permissions', foreignKey: 'userId' });
+    models.User.hasMany(GroupPermission, { as: 'groupPermissions', foreignKey: 'userId' });
 
     return GroupPermission.sync({});
 };
