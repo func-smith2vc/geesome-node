@@ -18,16 +18,12 @@ import NewPostControl from "./NewPostControl/NewPostControl";
 
 export default {
     template: require('./GroupPage.html'),
-    components: {PostItem, GroupHeader, GroupInfo, NewPostControl},
+    components: {PostItem, NewPostControl},
+    props: ['group'],
     async created() {
-        this.getGroup();
         this.getPosts();
     },
     methods: {
-        async getGroup() {
-            this.group = null;
-            this.group = await this.$coreApi.getGroup(this.groupId);
-        },
         async getPosts() {
             this.posts = [];
             this.loading = true;
@@ -37,7 +33,6 @@ export default {
     },
     watch: {
         groupId() {
-            this.getGroup();
             this.getPosts();
         }
     },
@@ -50,7 +45,6 @@ export default {
         return {
             localeKey: 'group_page',
             posts: [],
-            group: null,
             loading: true
         };
     }
