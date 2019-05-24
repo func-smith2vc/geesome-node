@@ -11,24 +11,18 @@
  * [Basic Agreement](http://cyb.ai/QmaCiXUmSrP16Gz8Jdzq6AJESY1EAANmmwha15uR3c1bsS:ipfs)).
  */
 
+import CreatedForAdminOverview from "./Widgets/CreatedForAdminOverview/CreatedForAdminOverview";
+import WelcomeToGeesome from "./Widgets/WelcomeToGeesome/WelcomeToGeesome";
+
 export default {
     template: require('./MainPage.html'),
+    components: {CreatedForAdminOverview, WelcomeToGeesome},
     methods: {
-        uploadFile(file) {
-            this.uploading = true;
-            this.$coreApi.saveFile(file, {
-                groupId: 1
-            }).then(data => {
-                this.storageId = data;
-                this.uploading = false;
-            })
-        }
+        
     },
     data() {
         return {
-            localeKey: 'main_page',
-            uploading: false,
-            storageId: null
+            localeKey: 'main_page'
         };
     },
     computed: {
