@@ -18,20 +18,27 @@ export default {
     components: {ContentManifestInfoItem},
     props: [],
     async created() {
-        
+        this.inputContentId = this.contentId;
     },
     methods: {
-        
+        setContentIdRoute() {
+            this.$router.push({params: {contentId: this.inputContentId}})
+        }
     },
     watch: {
-        
+        contentId() {
+            this.inputContentId = this.contentId;
+        }
     },
     computed: {
-        
+        contentId() {
+            return this.$route.params.contentId;
+        }
     },
     data() {
         return {
             localeKey: 'content_page',
+            inputContentId: ''
         };
     }
 }
