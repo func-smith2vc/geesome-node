@@ -31,9 +31,7 @@ export default {
         
     },
     computed: {
-        contentId() {
-            return this.$route.params.contentId;
-        }
+        
     },
     data() {
         return {
