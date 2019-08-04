@@ -16,11 +16,12 @@ export default {
   components: {},
   props: ['user'],
   async created() {
-    
+    this.getApiKeys();
   },
   methods: {
     async getApiKeys() {
-      this.apiKeys = await this.$coreApi.get
+      const apiKeys = await this.$coreApi.getUserApiKeys();
+      this.apiKeys = apiKeys.list;
     }
   },
   watch: {},
