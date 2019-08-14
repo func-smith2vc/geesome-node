@@ -16,7 +16,7 @@ const pIteration = require('p-iteration');
 export default {
     name: 'group-item',
     template: require('./GroupItem.html'),
-    props: ['active', 'avatar', 'name', 'address', 'lastMessage'],
+    props: ['active', 'group', 'lastMessage'],
     // components: {TariffPayingControl},
     async mounted() {
 
@@ -29,13 +29,13 @@ export default {
     },
     data() {
         return {
-            localeKey: 'reputation.sra_section.community_chat.group',
+            localeKey: 'chat_page.group_item',
             loading: true
         }
     },
-    computed: {
-        user_wallet() {
-            return this.$store.state.user_wallet;
-        }
-    }
+    // computed: {
+    //     user_wallet() {
+    //         return this.$store.state.user_wallet;
+    //     }
+    // }
 }
