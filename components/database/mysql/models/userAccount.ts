@@ -15,16 +15,16 @@ module.exports = async function (sequelize, models) {
     title: {
       type: Sequelize.STRING
     },
-    name: {
+    provider: {
       type: Sequelize.STRING(200)
     },
     type: {
       type: Sequelize.STRING(200)
     },
-    description: {
-      type: Sequelize.STRING
-    },
     address: {
+      type: Sequelize.STRING(200)
+    },
+    description: {
       type: Sequelize.STRING
     },
     signature: {
@@ -34,7 +34,8 @@ module.exports = async function (sequelize, models) {
     indexes: [
       // http://docs.sequelizejs.com/manual/tutorial/models-definition.html#indexes
       { fields: ['userId'] },
-      { fields: ['userId', 'name'] }
+      { fields: ['userId', 'provider'] },
+      { fields: ['provider', 'address'] }
     ]
   } as any);
 
