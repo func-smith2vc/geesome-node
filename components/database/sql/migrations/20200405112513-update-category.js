@@ -1,7 +1,12 @@
 'use strict';
 
 module.exports = {
-  up: (queryInterface, Sequelize) => {
+  up: async (queryInterface, Sequelize) => {
+    const postsTable = await queryInterface.describeTable('posts');
+
+    if(postsTable['replyOfId']) {
+      return;
+    }
     return Promise.all([
       queryInterface.renameColumn('posts', 'replyOfId', 'replyToId'),
       queryInterface.dropTable('categoryGroups')
