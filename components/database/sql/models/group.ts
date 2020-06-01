@@ -104,6 +104,9 @@ module.exports = async function (sequelize, models) {
 
   Group.belongsTo(models.User, {as: 'creator', foreignKey: 'creatorId'});
   models.User.hasMany(Group, {as: 'createdGroups', foreignKey: 'creatorId'});
+
+  Group.belongsTo(models.GroupSection, {as: 'section', foreignKey: 'sectionId'});
+  models.GroupSection.hasMany(Group, {as: 'groups', foreignKey: 'sectionId'});
   
   models.GroupAdministrators = sequelize.define('groupAdministrators', {} as any, {} as any);
 
