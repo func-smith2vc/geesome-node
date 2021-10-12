@@ -7,6 +7,8 @@
  * [Basic Agreement](ipfs/QmaCiXUmSrP16Gz8Jdzq6AJESY1EAANmmwha15uR3c1bsS)).
  */
 
+export {};
+
 const { GeesomeClient } = require('geesome-libs/src/GeesomeClient');
 
 const log = require('../components/log');
