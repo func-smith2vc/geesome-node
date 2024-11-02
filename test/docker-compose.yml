@@ -1,0 +1,49 @@
+services:
+  web:
+    container_name: geesome
+    build: ../
+    command: npm run test
+    restart: always
+    ports:
+      - "2052:2052"
+      - "2082:2082"
+    depends_on:
+      - ipfs
+      - postgres
+    volumes:
+      - "${GEESOME_DATA:-./.geesome-data}:/geesome-node/data"
+      - "${GEESOME_FRONTEND_DIST:-./.geesome-frontend}:/geesome-node/frontend/docker-dist"
+    environment:
+      - IPFS_PROFILE
+      - DEBUG
+      - SSG_RUNTIME
+      - DATABASE_PASSWORD=geesome
+      - DATABASE_USER=geesome
+      - DATABASE_DB=geesome_node
+      - DATABASE_HOST=geesome_db:5433
+
+  postgres:
+    container_name: geesome_db
+    image: postgres:14-alpine
+    ports:
+      - 5433:5433
+    volumes:
+      - ~/apps/postgres:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_PASSWORD=geesome
+      - POSTGRES_USER=geesome
+      - POSTGRES_DB=geesome_node
+
+  ipfs:
+    container_name: go_ipfs
+    image: "ipfs/kubo:v0.31.0"
+    restart: always
+    environment:
+      - IPFS_PROFILE
+    ports:
+      - "4001:4001"
+      - "8080:8080"
+      - "127.0.0.1:5001:5001"
+    volumes:
+      - "${STORAGE_STAGING:-./.ipfs}:/export"
+      - "${STORAGE_DATA:-./.ipfs-data}:/data/ipfs"

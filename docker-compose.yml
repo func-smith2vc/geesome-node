@@ -1,4 +1,3 @@
-version: "3.9"
 services:
   web:
     container_name: geesome
@@ -10,6 +9,7 @@ services:
       - "2082:2082"
     depends_on:
       - ipfs
+      - postgres
     volumes:
       - "${GEESOME_DATA}:/geesome-node/data"
       - "${GEESOME_FRONTEND_DIST}:/geesome-node/frontend/docker-dist"
